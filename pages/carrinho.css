@@ -1,0 +1,433 @@
+:root {
+  --ink: #111;
+  --paper: #f2f0ec;
+  --white: #fff;
+  --mid: #6b6b66;
+  --line: #d8d5cf;
+  --sale: #c8281e;
+  --f: "Archivo","Helvetica Neue",Arial,sans-serif
+}
+
+* {
+  box-sizing: border-box
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.5 var(--f)
+}
+
+a {
+  color: inherit
+}
+
+:focus-visible {
+  outline: 3px solid var(--sale);
+  outline-offset: 2px
+}
+
+header {
+  background: var(--ink);
+  color: var(--white)
+}
+
+.wrap {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px
+}
+
+.top {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 900;
+  font-style: italic;
+  text-decoration: none
+}
+
+.back {
+  font-weight: 600;
+  text-decoration: none
+}
+
+main {
+  padding: 48px 0 72px
+}
+
+h1 {
+  font-size: clamp(34px,6vw,52px);
+  line-height: 1;
+  margin: 0 0 32px;
+  font-weight: 900;
+  letter-spacing: -.04em
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0,1.3fr) minmax(300px,.7fr);
+  gap: 28px;
+  align-items: start
+}
+
+.panel {
+  background: var(--white);
+  padding: 24px;
+  border: 1px solid var(--line)
+}
+
+h2 {
+  font-size: 22px;
+  line-height: 1.2;
+  margin: 0 0 20px
+}
+
+.product {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line)
+}
+
+.product:first-child {
+  padding-top: 0
+}
+
+.product-info {
+  min-width: 0
+}
+
+.product-info b {
+  display: block
+}
+
+.product-info small {
+  color: var(--mid)
+}
+
+.product-right {
+  text-align: right;
+  white-space: nowrap
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px
+}
+
+.qty button {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--ink);
+  background: var(--white);
+  font: 700 18px var(--f);
+  cursor: pointer
+}
+
+.qty .remove {
+  width: auto;
+  height: auto;
+  border: 0;
+  color: var(--mid);
+  font: 600 13px var(--f);
+  text-decoration: underline;
+  margin-left: 4px
+}
+
+.empty {
+  color: var(--mid);
+  padding: 18px 0
+}
+
+.continue {
+  display: inline-block;
+  margin-top: 18px;
+  font-weight: 700
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 14px
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px
+}
+
+.field.full {
+  grid-column: 1/-1
+}
+
+label {
+  font-size: 14px;
+  font-weight: 700
+}
+
+input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #aaa;
+  background: var(--white);
+  font: 16px var(--f);
+  border-radius: 2px
+}
+
+input:focus {
+  border-color: var(--ink)
+}
+
+.summary {
+  position: sticky;
+  top: 20px
+}
+
+.sumrow {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 0;
+  color: var(--mid)
+}
+
+.sumrow.total {
+  border-top: 1px solid var(--line);
+  margin-top: 8px;
+  padding-top: 16px;
+  color: var(--ink);
+  font-size: 21px;
+  font-weight: 900
+}
+
+.freight-note {
+  font-size: 13px;
+  color: var(--mid);
+  margin: 0 0 14px
+}
+
+.btn {
+  width: 100%;
+  min-height: 50px;
+  border: 0;
+  background: var(--ink);
+  color: var(--white);
+  font: 800 16px var(--f);
+  cursor: pointer;
+  margin-top: 12px
+}
+
+.btn:disabled {
+  opacity: .45;
+  cursor: not-allowed
+}
+
+.notice {
+  min-height: 20px;
+  color: var(--sale);
+  font-size: 14px;
+  margin: 8px 0 0
+}
+
+.payment {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line)
+}
+
+.payment-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 16px
+}
+
+.payment-option {
+  position: relative
+}
+
+.payment-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none
+}
+
+.payment-option label {
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #454952;
+  background: #0d0f13;
+  cursor: pointer
+}
+
+.payment-option input:checked+label {
+  border: 2px solid #4d93ff;
+  background: #17191e
+}
+
+.payment-option strong,.payment-option small {
+  display: block
+}
+
+.payment-option small {
+  color: var(--mid);
+  margin-top: 2px
+}
+
+.payment-method {
+  display: none
+}
+
+.payment-method.active {
+  display: block
+}
+
+.pix-box {
+  border: 1px solid #454952;
+  padding: 14px;
+  background: #0d0f13
+}
+
+.pix-key-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px
+}
+
+.pix-key-row input {
+  min-width: 0
+}
+
+.copy-btn {
+  width: auto;
+  min-width: 130px;
+  margin: 0;
+  min-height: 44px
+}
+
+.installments {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #454952;
+  background: #0d0f13;
+  color: #fff;
+  padding: 10px 12px;
+  font: 16px var(--f)
+}
+
+#payment-result {
+  display: none;
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid #4d93ff;
+  background: #11141a
+}
+
+#payment-result.on {
+  display: block
+}
+
+@media(max-width:760px) {
+  .layout {
+    grid-template-columns: 1fr
+  }
+
+  .summary {
+    position: static
+  }
+
+  .field-grid {
+    grid-template-columns: 1fr
+  }
+
+  .field.full {
+    grid-column: auto
+  }
+
+  main {
+    padding-top: 34px
+  }
+
+}
+
+:root {
+  --ink: #0c0d10;
+  --paper: #090a0c;
+  --white: #fff;
+  --mid: #a3a7b0;
+  --line: #282b31;
+  --sale: #4d93ff
+}
+
+body {
+  background: var(--paper);
+  color: #f5f5f5
+}
+
+header {
+  background: #050506;
+  border-bottom: 1px solid #1d1f24
+}
+
+.panel {
+  background: #15171c;
+  border-color: #292c33
+}
+
+h2 {
+  color: #fff
+}
+
+.product {
+  border-color: #30333a
+}
+
+.product-info small,.sumrow,.freight-note,.empty {
+  color: #a3a7b0
+}
+
+.sumrow.total {
+  border-color: #393c44;
+  color: #fff
+}
+
+input {
+  background: #0d0f13;
+  border-color: #454952;
+  color: #fff
+}
+
+input:focus {
+  border-color: #8ab7ff
+}
+
+.btn {
+  background: #fff;
+  color: #090a0c
+}
+
+.btn:disabled {
+  background: #5b5e65;
+  color: #17181b
+}
+
+.continue,.back {
+  color: #c8dcff
+}

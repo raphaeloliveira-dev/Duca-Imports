@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Produto | Duca Imports</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="pages/style.css">
+    <link rel="stylesheet" href="pages/product.css">
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a class="logo" href="index.html">DUCA IMPORTS</a>
+        <nav>
+          <a href="index.html#catalogo">Catálogo</a>
+          <a class="cartbtn product-cart-link" href="carrinho.html">Carrinho</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap product-page">
+      <p class="breadcrumb">
+        <a href="index.html">Início</a>
+        <span aria-hidden="true"> / </span>
+        <a href="index.html#catalogo">Camisetas</a>
+        <span aria-hidden="true"> / </span>
+        <span id="breadcrumb-name">Produto</span>
+      </p>
+      <p class="product-error" id="product-error" role="alert" hidden>
+        Produto não encontrado. <a href="index.html#catalogo">Voltar ao catálogo</a>
+      </p>
+      <div class="product-detail" id="product-detail" hidden>
+        <div class="product-gallery" id="product-gallery">
+          <div class="product-photo">
+            <img id="product-image" alt="">
+          </div>
+          <div class="product-thumbnails" id="product-thumbnails" role="group" aria-label="Fotos do produto"></div>
+        </div>
+        <section class="product-info" aria-labelledby="product-name">
+          <span class="product-eyebrow">DUCA IMPORTS · CAMISETAS</span>
+          <h1 id="product-name"></h1>
+          <p class="product-price" id="product-price"></p>
+          <p class="product-installments" id="product-installments"></p>
+          <p class="product-description">Selecione o tamanho e a quantidade para adicionar este item ao carrinho.</p>
+          <fieldset class="size-picker">
+            <legend>Tamanho</legend>
+            <div class="size-options" id="size-options"></div>
+          </fieldset>
+          <div class="purchase-row">
+            <div class="quantity-control" aria-label="Quantidade">
+              <button type="button" id="quantity-decrease" aria-label="Diminuir quantidade">−</button>
+              <output id="quantity" aria-live="polite">1</output>
+              <button type="button" id="quantity-increase" aria-label="Aumentar quantidade">+</button>
+            </div>
+            <button class="product-add" type="button" id="add-product">Adicionar ao carrinho</button>
+          </div>
+          <p class="product-feedback" id="product-feedback" aria-live="polite"></p>
+          <div class="shipping-info">
+            <strong>Entrega</strong>
+            <p>Frete fixo de R$ 15,00 para todo o Brasil. O CEP será informado na próxima etapa.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script src="pages/products.js"></script>
+    <script src="pages/product.js"></script>
+  </body>
+</html>
