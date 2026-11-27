@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seu carrinho | Duca Imports</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--paper:#f2f0ec;--white:#fff;--mid:#6b6b66;--line:#d8d5cf;--sale:#c8281e;--f:"Archivo","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--f)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sale);outline-offset:2px}
+header{background:var(--ink);color:var(--white)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+.top{height:64px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:21px;font-weight:900;font-style:italic;text-decoration:none}
+.back{font-weight:600;text-decoration:none}
+main{padding:48px 0 72px}
+h1{font-size:clamp(34px,6vw,52px);line-height:1;margin:0 0 32px;font-weight:900;letter-spacing:-.04em}
+.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,.7fr);gap:28px;align-items:start}
+.panel{background:var(--white);padding:24px;border:1px solid var(--line)}
+h2{font-size:22px;line-height:1.2;margin:0 0 20px}
+.product{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.product:first-child{padding-top:0}
+.product-info{min-width:0}
+.product-info b{display:block}
+.product-info small{color:var(--mid)}
+.product-right{text-align:right;white-space:nowrap}
+.qty{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:8px}
+.qty button{width:30px;height:30px;border:1px solid var(--ink);background:var(--white);font:700 18px var(--f);cursor:pointer}
+.qty .remove{width:auto;height:auto;border:0;color:var(--mid);font:600 13px var(--f);text-decoration:underline;margin-left:4px}
+.empty{color:var(--mid);padding:18px 0}
+.continue{display:inline-block;margin-top:18px;font-weight:700}
+.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field.full{grid-column:1/-1}
+label{font-size:14px;font-weight:700}
+input{width:100%;min-height:44px;padding:10px 12px;border:1px solid #aaa;background:var(--white);font:16px var(--f);border-radius:2px}
+input:focus{border-color:var(--ink)}
+.summary{position:sticky;top:20px}
+.sumrow{display:flex;justify-content:space-between;gap:14px;padding:10px 0;color:var(--mid)}
+.sumrow.total{border-top:1px solid var(--line);margin-top:8px;padding-top:16px;color:var(--ink);font-size:21px;font-weight:900}
+.freight-note{font-size:13px;color:var(--mid);margin:0 0 14px}
+.btn{width:100%;min-height:50px;border:0;background:var(--ink);color:var(--white);font:800 16px var(--f);cursor:pointer;margin-top:12px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.notice{min-height:20px;color:var(--sale);font-size:14px;margin:8px 0 0}
+.payment{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.payment-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.payment-option{position:relative}
+.payment-option input{position:absolute;opacity:0;pointer-events:none}
+.payment-option label{display:flex;min-height:64px;align-items:center;gap:10px;padding:12px;border:1px solid #454952;background:#0d0f13;cursor:pointer}
+.payment-option input:checked+label{border:2px solid #4d93ff;background:#17191e}
+.payment-option strong,.payment-option small{display:block}
+.payment-option small{color:var(--mid);margin-top:2px}
+.payment-method{display:none}
+.payment-method.active{display:block}
+.pix-box{border:1px solid #454952;padding:14px;background:#0d0f13}
+.pix-key-row{display:flex;gap:8px;margin-top:10px}
+.pix-key-row input{min-width:0}
+.copy-btn{width:auto;min-width:130px;margin:0;min-height:44px}
+.installments{width:100%;min-height:44px;border:1px solid #454952;background:#0d0f13;color:#fff;padding:10px 12px;font:16px var(--f)}
+#payment-result{display:none;margin-top:16px;padding:14px;border:1px solid #4d93ff;background:#11141a}
+#payment-result.on{display:block}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.summary{position:static}.field-grid{grid-template-columns:1fr}.field.full{grid-column:auto}main{padding-top:34px}}
+:root{--ink:#0c0d10;--paper:#090a0c;--white:#fff;--mid:#a3a7b0;--line:#282b31;--sale:#4d93ff}
+body{background:var(--paper);color:#f5f5f5}
+header{background:#050506;border-bottom:1px solid #1d1f24}
+.panel{background:#15171c;border-color:#292c33}
+h2{color:#fff}
+.product{border-color:#30333a}
+.product-info small,.sumrow,.freight-note,.empty{color:#a3a7b0}
+.sumrow.total{border-color:#393c44;color:#fff}
+input{background:#0d0f13;border-color:#454952;color:#fff}
+input:focus{border-color:#8ab7ff}
+.btn{background:#fff;color:#090a0c}
+.btn:disabled{background:#5b5e65;color:#17181b}
+.continue,.back{color:#c8dcff}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+<a class="logo" href="index.html">DUCA IMPORTS</a>
+<a class="back" href="index.html#catalogo">← Voltar à loja</a>
+</div></header>
+<main class="wrap">
+<h1>Seu carrinho</h1>
+<div class="layout">
+<div>
+<section class="panel" aria-labelledby="items-title">
+<h2 id="items-title">Produtos</h2>
+<div id="items"></div>
+<a class="continue" href="index.html#catalogo">Continuar comprando</a>
+</section>
+<form class="panel" id="checkout" style="margin-top:20px">
+<h2>Endereço de entrega</h2>
+<div class="field-grid">
+<div class="field full"><label for="name">Nome completo</label><input id="name" name="name" autocomplete="name" required></div>
+<div class="field"><label for="cep">CEP</label><input id="cep" name="cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000" pattern="[0-9]{5}-?[0-9]{3}" required></div>
+<div class="field"><label for="phone">Telefone/WhatsApp</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
+<div class="field full"><label for="street">Rua / Avenida</label><input id="street" name="street" autocomplete="address-line1" required></div>
+<div class="field"><label for="number">Número</label><input id="number" name="number" autocomplete="address-line2" required></div>
+<div class="field"><label for="complement">Complemento (opcional)</label><input id="complement" name="complement" autocomplete="address-line3"></div>
+<div class="field"><label for="district">Bairro</label><input id="district" name="district" required></div>
+<div class="field"><label for="city">Cidade</label><input id="city" name="city" autocomplete="address-level2" required></div>
+<div class="field"><label for="state">Estado (UF)</label><input id="state" name="state" autocomplete="address-level1" maxlength="2" pattern="[A-Za-z]{2}" required></div>
+</div>
+<section class="payment" aria-labelledby="payment-title">
+<h2 id="payment-title">Forma de pagamento</h2>
+<div class="payment-options">
+<div class="payment-option">
+<input type="radio" id="pay-pix" name="payment" value="Pix" checked>
+<label for="pay-pix"><span><strong>Pix</strong><small>Pagamento à vista</small></span></label>
+</div>
+<div class="payment-option">
+<input type="radio" id="pay-card" name="payment" value="Cartão">
+<label for="pay-card"><span><strong>Cartão</strong><small>Até 3x sem juros</small></span></label>
+</div>
+</div>
+<div class="payment-method active" id="pix-method">
+<div class="pix-box">
+<strong>Chave Pix</strong>
+<div class="pix-key-row">
+<input id="pix-key" value="5511994650303" readonly aria-label="Chave Pix">
+<button class="btn copy-btn" type="button" id="copy-pix">Copiar chave</button>
+</div>
+</div>
+</div>
+<div class="payment-method" id="card-method">
+<div class="field-grid">
+<div class="field full"><label for="card-name">Nome impresso no cartão</label><input id="card-name" name="cardName" autocomplete="cc-name"></div>
+<div class="field full"><label for="card-number">Número do cartão</label><input id="card-number" name="cardNumber" inputmode="numeric" autocomplete="cc-number" maxlength="19" placeholder="0000 0000 0000 0000"></div>
+<div class="field"><label for="card-exp">Validade</label><input id="card-exp" name="cardExp" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="MM/AA"></div>
+<div class="field"><label for="card-cvv">CVV</label><input id="card-cvv" name="cardCvv" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="000"></div>
+<div class="field full"><label for="installments">Parcelamento</label><select class="installments" id="installments" name="installments"></select></div>
+</div>
+</div>
+</section>
+<div id="payment-result" aria-live="polite"></div>
+<p class="notice" id="notice" aria-live="polite"></p>
+</form>
+</div>
+<aside class="panel summary" aria-labelledby="summary-title">
+<h2 id="summary-title">Resumo do pedido</h2>
+<div class="sumrow"><span>Subtotal</span><b id="subtotal">R$ 0,00</b></div>
+<div class="sumrow"><span>Frete fixo</span><b id="shipping">R$ 15,00</b></div>
+<p class="freight-note">Frete fixo para todo o Brasil. O CEP será incluído no pedido.</p>
+<div class="sumrow total"><span>Total</span><b id="total">R$ 0,00</b></div>
+<button class="btn" type="submit" form="checkout" id="submit">Finalizar pagamento</button>
+</aside>
+</div>
+</main>
+<script>
+var WHATS="5511994650303";
+var SHIPPING=1500;
+var PRODUCTS=[
+{id:1,name:"Camiseta Paris Branca e Preta",price:15000,sizes:["Branco P","Preto G"]},
+{id:2,name:"Camiseta Big Logo Royal",price:15000,sizes:["M","G","GG"]},
+{id:3,name:"Camiseta Est. MCMLXXXV New York",price:15000,sizes:["M"]},
+{id:4,name:"Camiseta Tennis Club Azul Marinho",price:15000,sizes:["M"]},
+{id:5,name:"Camiseta Logo Autografado",price:15000,sizes:["G"]}
+];
+var $=function(id){return document.getElementById(id)};
+var money=function(cents){return "R$ "+(cents/100).toFixed(2).replace(".",",")};
+function loadCart(){
+  try{
+    var saved=JSON.parse(localStorage.getItem("duca-cart")||"[]");
+    if(!Array.isArray(saved))return [];
+    return saved.reduce(function(items,item){
+      var product=PRODUCTS.filter(function(p){return p.id===item.id})[0];
+      if(product&&product.sizes.indexOf(item.s)!==-1&&Number.isInteger(item.q)&&item.q>0){
+        items.push({id:product.id,name:product.name,s:item.s,q:item.q});
+      }
+      return items;
+    },[]);
+  }catch(error){
+    console.error("Não foi possível carregar o carrinho salvo.",error);
+    return [];
+  }
+}
+var cart=loadCart();
+function saveCart(){
+  try{localStorage.setItem("duca-cart",JSON.stringify(cart))}
+  catch(error){console.error("Não foi possível salvar o carrinho.",error)}
+}
+function render(){
+  var subtotal=0;
+  $("items").innerHTML=cart.length?cart.map(function(item,index){
+    var product=PRODUCTS.filter(function(p){return p.id===item.id})[0];
+    subtotal+=product.price*item.q;
+    return '<div class="product"><div class="product-info"><b>'+product.name+'</b><small>'+item.s+' · '+money(product.price)+' cada</small></div><div class="product-right"><b>'+money(product.price*item.q)+'</b><div class="qty"><button type="button" data-dec="'+index+'" aria-label="Diminuir quantidade">−</button><span>'+item.q+'</span><button type="button" data-inc="'+index+'" aria-label="Aumentar quantidade">+</button><button type="button" class="remove" data-remove="'+index+'">Remover</button></div></div></div>';
+  }).join(""):'<p class="empty">Seu carrinho está vazio.</p>';
+  $("subtotal").textContent=money(subtotal);
+  $("total").textContent=money(subtotal+(cart.length?SHIPPING:0));
+  $("submit").disabled=cart.length===0;
+  updateInstallments(subtotal+(cart.length?SHIPPING:0));
+}
+$("items").addEventListener("click",function(event){
+  var button=event.target;
+  var index;
+  if(button.hasAttribute("data-inc")){
+    index=Number(button.getAttribute("data-inc"));cart[index].q++;
+  }else if(button.hasAttribute("data-dec")){
+    index=Number(button.getAttribute("data-dec"));cart[index].q--;
+    if(cart[index].q<1)cart.splice(index,1);
+  }else if(button.hasAttribute("data-remove")){
+    index=Number(button.getAttribute("data-remove"));cart.splice(index,1);
+  }else{return}
+  saveCart();render();
+});
+$("cep").addEventListener("input",function(){
+  var digits=this.value.replace(/\D/g,"").slice(0,8);
+  this.value=digits.length>5?digits.slice(0,5)+"-"+digits.slice(5):digits;
+});
+$("state").addEventListener("input",function(){this.value=this.value.toUpperCase()});
+$("card-number").addEventListener("input",function(){
+  var digits=this.value.replace(/\D/g,"").slice(0,16);
+  this.value=digits.replace(/(\d{4})(?=\d)/g,"$1 ");
+});
+$("card-exp").addEventListener("input",function(){
+  var digits=this.value.replace(/\D/g,"").slice(0,4);
+  this.value=digits.length>2?digits.slice(0,2)+"/"+digits.slice(2):digits;
+});
+$("card-cvv").addEventListener("input",function(){this.value=this.value.replace(/\D/g,"").slice(0,4)});
+function updateInstallments(total){
+  var options=[];
+  for(var installments=1;installments<=3;installments++){
+    var per=total/installments;
+    options.push('<option value="'+installments+'">'+installments+'x de '+money(per)+(installments===1?" à vista":" sem juros")+'</option>');
+  }
+  $("installments").innerHTML=options.join("");
+}
+function setPaymentMethod(){
+  var card=document.querySelector("#pay-card").checked;
+  $("pix-method").classList.toggle("active",!card);
+  $("card-method").classList.toggle("active",card);
+  ["card-name","card-number","card-exp","card-cvv"].forEach(function(id){
+    $(id).required=card;
+  });
+}
+document.querySelectorAll('input[name="payment"]').forEach(function(input){
+  input.addEventListener("change",setPaymentMethod);
+});
+$("copy-pix").addEventListener("click",async function(){
+  var key=$("pix-key").value;
+  try{
+    await navigator.clipboard.writeText(key);
+    this.textContent="Chave copiada";
+  }catch(error){
+    $("pix-key").select();
+    document.execCommand("copy");
+    this.textContent="Chave copiada";
+  }
+  var button=this;
+  setTimeout(function(){button.textContent="Copiar chave"},1800);
+});
+$("checkout").addEventListener("submit",function(event){
+  event.preventDefault();
+  if(!cart.length)return;
+  if(!this.reportValidity()){
+    $("notice").textContent="Preencha os campos obrigatórios.";
+    return;
+  }
+  var data=new FormData(this);
+  var payment=document.querySelector('input[name="payment"]:checked').value;
+  if(payment==="Cartão"){
+    var cardDigits=$("card-number").value.replace(/\D/g,"");
+    var expMatch=$("card-exp").value.match(/^(\d{2})\/(\d{2})$/);
+    if(cardDigits.length<16){$("notice").textContent="Informe um número de cartão válido.";return}
+    if(!expMatch){$("notice").textContent="Informe a validade no formato MM/AA.";return}
+  }
+  var subtotal=cart.reduce(function(sum,item){
+    var product=PRODUCTS.filter(function(p){return p.id===item.id})[0];
+    return sum+product.price*item.q;
+  },0);
+  var total=subtotal+SHIPPING;
+  var installments=payment==="Cartão"?Number($("installments").value):1;
+  var order={
+    id:"DUCA-"+Date.now().toString().slice(-8),
+    createdAt:new Date().toISOString(),
+    payment:payment,
+    installments:installments,
+    total:total,
+    customer:data.get("name"),
+    items:cart.map(function(item){return {id:item.id,name:item.name,size:item.s,quantity:item.q}})
+  };
+  try{localStorage.setItem("duca-last-order",JSON.stringify(order))}catch(error){console.error("Não foi possível salvar o pedido.",error)}
+  var result;
+  if(payment==="Pix"){
+    result="<strong>Pedido criado: "+order.id+"</strong><br>Chave Pix: <b>"+$("pix-key").value+"</b><br>Valor: <b>"+money(total)+"</b>";
+  }else{
+    result="<strong>Pedido criado: "+order.id+"</strong><br>Cartão em "+installments+"x de <b>"+money(total/installments)+"</b>"+(installments>1?" sem juros":"")+".";
+  }
+  $("payment-result").innerHTML=result;
+  $("payment-result").classList.add("on");
+  $("notice").textContent="Pedido registrado nesta demonstração.";
+  ["card-name","card-number","card-exp","card-cvv"].forEach(function(id){$(id).value=""});
+  cart=[];
+  saveCart();
+  setPaymentMethod();
+  render();
+});
+render();
+</script>
+</body>
+</html>
