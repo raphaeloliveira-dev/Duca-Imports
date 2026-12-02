@@ -4,7 +4,7 @@
   --white: #fff;
   --mid: #6b6b66;
   --line: #d8d5cf;
-  --sale: #c8281e;
+  --sale: #111;
   --f: "Archivo","Helvetica Neue",Arial,sans-serif
 }
 
@@ -272,14 +272,15 @@ input:focus {
   align-items: center;
   gap: 10px;
   padding: 12px;
-  border: 1px solid #454952;
-  background: #0d0f13;
+  border: 1px solid #ded8ce;
+  background: #f4f1eb;
+  color: #111;
   cursor: pointer
 }
 
 .payment-option input:checked+label {
-  border: 2px solid #4d93ff;
-  background: #17191e
+  border: 2px solid #111;
+  background: #fff
 }
 
 .payment-option strong,.payment-option small {
@@ -287,7 +288,7 @@ input:focus {
 }
 
 .payment-option small {
-  color: var(--mid);
+  color: #6b665e;
   margin-top: 2px
 }
 
@@ -300,9 +301,9 @@ input:focus {
 }
 
 .pix-box {
-  border: 1px solid #454952;
+  border: 1px solid #ded8ce;
   padding: 14px;
-  background: #0d0f13
+  background: #f4f1eb
 }
 
 .pix-key-row {
@@ -325,9 +326,9 @@ input:focus {
 .installments {
   width: 100%;
   min-height: 44px;
-  border: 1px solid #454952;
-  background: #0d0f13;
-  color: #fff;
+  border: 1px solid #bdb7ad;
+  background: #fff;
+  color: #111;
   padding: 10px 12px;
   font: 16px var(--f)
 }
@@ -336,8 +337,8 @@ input:focus {
   display: none;
   margin-top: 16px;
   padding: 14px;
-  border: 1px solid #4d93ff;
-  background: #11141a
+  border: 1px solid #ded8ce;
+  background: #f4f1eb
 }
 
 #payment-result.on {
@@ -368,17 +369,17 @@ input:focus {
 }
 
 :root {
-  --ink: #0c0d10;
-  --paper: #090a0c;
+  --ink: #111;
+  --paper: #f4f1eb;
   --white: #fff;
-  --mid: #a3a7b0;
-  --line: #282b31;
-  --sale: #4d93ff
+  --mid: #6b665e;
+  --line: #ded8ce;
+  --sale: #111
 }
 
 body {
   background: var(--paper);
-  color: #f5f5f5
+  color: var(--ink)
 }
 
 header {
@@ -387,47 +388,47 @@ header {
 }
 
 .panel {
-  background: #15171c;
-  border-color: #292c33
+  background: #fff;
+  border-color: #ded8ce
 }
 
 h2 {
-  color: #fff
+  color: #111
 }
 
 .product {
-  border-color: #30333a
+  border-color: #ded8ce
 }
 
 .product-info small,.sumrow,.freight-note,.empty {
-  color: #a3a7b0
+  color: #6b665e
 }
 
 .sumrow.total {
-  border-color: #393c44;
-  color: #fff
+  border-color: #ded8ce;
+  color: #111
 }
 
 input {
-  background: #0d0f13;
-  border-color: #454952;
-  color: #fff
+  background: #fff;
+  border-color: #bdb7ad;
+  color: #111
 }
 
 input:focus {
-  border-color: #8ab7ff
+  border-color: #111
 }
 
 .btn {
-  background: #fff;
-  color: #090a0c
+  background: #111;
+  color: #fff
 }
 
 .btn:disabled {
-  background: #5b5e65;
-  color: #17181b
+  background: #ded8ce;
+  color: #6b665e
 }
 
 .continue,.back {
-  color: #c8dcff
+  color: #4d4942
 }
