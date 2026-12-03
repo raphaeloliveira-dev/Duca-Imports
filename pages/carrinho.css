@@ -1,11 +1,11 @@
 :root {
-  --ink: #111;
-  --paper: #f2f0ec;
+  --ink: #3f3d38;
+  --paper: #f7f6f2;
   --white: #fff;
   --mid: #6b6b66;
-  --line: #d8d5cf;
-  --sale: #111;
-  --f: "Archivo","Helvetica Neue",Arial,sans-serif
+  --line: #e5e2dc;
+  --sale: #11b22d;
+  --f: "Poppins","Helvetica Neue",Arial,sans-serif
 }
 
 * {
@@ -189,7 +189,7 @@ input {
 }
 
 input:focus {
-  border-color: var(--ink)
+  border-color: var(--sale)
 }
 
 .summary {
@@ -238,7 +238,7 @@ input:focus {
 
 .notice {
   min-height: 20px;
-  color: var(--sale);
+  color: var(--ink);
   font-size: 14px;
   margin: 8px 0 0
 }
@@ -272,14 +272,14 @@ input:focus {
   align-items: center;
   gap: 10px;
   padding: 12px;
-  border: 1px solid #ded8ce;
-  background: #f4f1eb;
-  color: #111;
+  border: 1px solid #e5e2dc;
+  background: #f7f6f2;
+  color: #3f3d38;
   cursor: pointer
 }
 
 .payment-option input:checked+label {
-  border: 2px solid #111;
+  border: 2px solid #11b22d;
   background: #fff
 }
 
@@ -301,9 +301,9 @@ input:focus {
 }
 
 .pix-box {
-  border: 1px solid #ded8ce;
+  border: 1px solid #e5e2dc;
   padding: 14px;
-  background: #f4f1eb
+  background: #f7f6f2
 }
 
 .pix-key-row {
@@ -326,9 +326,9 @@ input:focus {
 .installments {
   width: 100%;
   min-height: 44px;
-  border: 1px solid #bdb7ad;
+  border: 1px solid #d4d1ca;
   background: #fff;
-  color: #111;
+  color: #3f3d38;
   padding: 10px 12px;
   font: 16px var(--f)
 }
@@ -337,8 +337,8 @@ input:focus {
   display: none;
   margin-top: 16px;
   padding: 14px;
-  border: 1px solid #ded8ce;
-  background: #f4f1eb
+  border: 1px solid #e5e2dc;
+  background: #f7f6f2
 }
 
 #payment-result.on {
@@ -369,12 +369,12 @@ input:focus {
 }
 
 :root {
-  --ink: #111;
-  --paper: #f4f1eb;
+  --ink: #3f3d38;
+  --paper: #f7f6f2;
   --white: #fff;
   --mid: #6b665e;
-  --line: #ded8ce;
-  --sale: #111
+  --line: #e5e2dc;
+  --sale: #11b22d
 }
 
 body {
@@ -383,21 +383,22 @@ body {
 }
 
 header {
-  background: #050506;
-  border-bottom: 1px solid #1d1f24
+  background: #fff;
+  color: #3f3d38;
+  border-bottom: 1px solid #e5e2dc
 }
 
 .panel {
   background: #fff;
-  border-color: #ded8ce
+  border-color: #e5e2dc
 }
 
 h2 {
-  color: #111
+  color: #3f3d38
 }
 
 .product {
-  border-color: #ded8ce
+  border-color: #e5e2dc
 }
 
 .product-info small,.sumrow,.freight-note,.empty {
@@ -405,30 +406,30 @@ h2 {
 }
 
 .sumrow.total {
-  border-color: #ded8ce;
-  color: #111
+  border-color: #e5e2dc;
+  color: #3f3d38
 }
 
 input {
   background: #fff;
-  border-color: #bdb7ad;
-  color: #111
+  border-color: #d4d1ca;
+  color: #3f3d38
 }
 
 input:focus {
-  border-color: #111
+  border-color: #11b22d
 }
 
 .btn {
-  background: #111;
+  background: #000;
   color: #fff
 }
 
 .btn:disabled {
-  background: #ded8ce;
+  background: #e5e2dc;
   color: #6b665e
 }
 
 .continue,.back {
-  color: #4d4942
+  color: #3f3d38
 }

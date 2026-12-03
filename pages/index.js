@@ -23,12 +23,10 @@ document.querySelector(".hero-stage").addEventListener("mouseleave",function(){h
 var brl=function(cents){return "R$ "+(cents/100).toFixed(2).replace(".",",")};
 
 async function passwordHash(password){
-  if(window.crypto&&crypto.subtle){
-    var bytes=new TextEncoder().encode(password);
-    var digest=await crypto.subtle.digest("SHA-256",bytes);
-    return Array.from(new Uint8Array(digest)).map(function(b){return b.toString(16).padStart(2,"0")}).join("");
-  }
-  return "demo-"+password;
+  if(!window.crypto||!crypto.subtle)throw new Error("Web Crypto não está disponível nesta conexão.");
+  var bytes=new TextEncoder().encode(password);
+  var digest=await crypto.subtle.digest("SHA-256",bytes);
+  return Array.from(new Uint8Array(digest)).map(function(b){return b.toString(16).padStart(2,"0")}).join("");
 }
 function loadUsers(){
   try{
@@ -38,6 +36,13 @@ function loadUsers(){
 }
 function loadSession(){
   try{return JSON.parse(localStorage.getItem("duca-session")||"null")}catch(error){return null}
+}
+function currentUser(){
+  var session=loadSession();
+  if(!session||typeof session.email!=="string")return null;
+  return loadUsers().find(function(item){
+    return item&&item.email===session.email&&typeof item.passwordHash==="string";
+  })||null;
 }
 function openAuth(){
   $("auth-modal").classList.add("on");
@@ -56,9 +61,7 @@ function setAuthTab(name){
   $("auth-note").textContent="";
 }
 function updateAccount(){
-  var session=loadSession();
-  var users=loadUsers();
-  var user=session?users.find(function(item){return item.email===session.email}):null;
+  var user=currentUser();
   if(user){
     var firstName=user.name.trim().split(/\s+/)[0];
     $("account-open").textContent=firstName;
@@ -70,6 +73,50 @@ function updateAccount(){
     $("auth-forms").style.display="block";
     $("logged-card").style.display="none";
   }
+}
+function continuePendingAdd(){
+  var pending;
+  try{
+    var saved=sessionStorage.getItem("duca-pending-add");
+    if(!saved)return;
+    pending=JSON.parse(saved);
+  }catch(error){
+    console.error("Não foi possível recuperar o produto selecionado antes do login.",error);
+    window.alert("Não foi possível recuperar o produto selecionado. Volte ao catálogo para tentar novamente.");
+    return;
+  }
+  var product=pending&&typeof pending==="object"&&!Array.isArray(pending)
+    ?P.find(function(item){return item.id===Number(pending.id)})
+    :null;
+  if(!product||product.s.indexOf(pending.size)===-1||!Number.isSafeInteger(pending.quantity)||pending.quantity<1){
+    console.error("O produto aguardando login contém dados inválidos.");
+    try{sessionStorage.removeItem("duca-pending-add")}catch(error){
+      console.error("Não foi possível limpar os dados inválidos do produto.",error);
+    }
+    window.alert("Não foi possível recuperar o produto selecionado. Volte ao catálogo para tentar novamente.");
+    return;
+  }
+  try{sessionStorage.removeItem("duca-pending-add")}catch(error){
+    console.error("Não foi possível limpar o produto que será adicionado.",error);
+    window.alert("Não foi possível continuar a compra. Tente novamente.");
+    return;
+  }
+  window.location.href="produto.html?id="+product.id+"&size="+encodeURIComponent(pending.size)+
+    "&quantity="+pending.quantity+"&add=1";
+}
+function requestLoginForAdd(id,size,quantity){
+  try{
+    sessionStorage.setItem("duca-pending-add",JSON.stringify({id:id,size:size,quantity:quantity}));
+  }catch(error){
+    console.error("Não foi possível guardar a alteração enquanto o cliente faz login.",error);
+    setAuthTab("login");
+    openAuth();
+    $("auth-note").textContent="Não foi possível continuar a alteração. Faça login e tente novamente.";
+    return;
+  }
+  setAuthTab("login");
+  openAuth();
+  $("auth-note").textContent="Faça login para adicionar este produto ao carrinho.";
 }
 function loadCart(){
   try{
@@ -180,7 +227,12 @@ $("register-pane").addEventListener("submit",async function(e){
     $("auth-note").textContent="Já existe uma conta com este e-mail.";
     return;
   }
-  var hash=await passwordHash(password);
+  var hash;
+  try{hash=await passwordHash(password)}catch(error){
+    console.error("Não foi possível proteger a senha nesta conexão.",error);
+    $("auth-note").textContent="Não foi possível usar a conta nesta conexão. Tente novamente mais tarde.";
+    return;
+  }
   users.push({name:name,email:email,passwordHash:hash});
   localStorage.setItem("duca-users",JSON.stringify(users));
   localStorage.setItem("duca-session",JSON.stringify({email:email}));
@@ -188,12 +240,18 @@ $("register-pane").addEventListener("submit",async function(e){
   this.reset();
   updateAccount();
   closeAuth();
+  continuePendingAdd();
 });
 $("login-pane").addEventListener("submit",async function(e){
   e.preventDefault();
   var email=$("login-email").value.trim().toLowerCase();
   var password=$("login-password").value;
-  var hash=await passwordHash(password);
+  var hash;
+  try{hash=await passwordHash(password)}catch(error){
+    console.error("Não foi possível verificar a senha nesta conexão.",error);
+    $("auth-note").textContent="Não foi possível usar a conta nesta conexão. Tente novamente mais tarde.";
+    return;
+  }
   var users=loadUsers();
   var user=users.find(function(item){return item.email===email&&item.passwordHash===hash});
   if(!user){
@@ -205,6 +263,7 @@ $("login-pane").addEventListener("submit",async function(e){
   $("auth-note").textContent="";
   updateAccount();
   closeAuth();
+  continuePendingAdd();
 });
 $("logout").onclick=function(){
   localStorage.removeItem("duca-session");
@@ -221,7 +280,14 @@ document.addEventListener("click",function(e){
       window.location.href="produto.html?id="+product.id+"&size="+encodeURIComponent(selectedSize);
     }
   }
-  if(t.dataset.p){cart[t.dataset.p].q++;pop=+t.dataset.p;saveCart();draw()}
+  if(t.dataset.p){
+    var cartIndex=Number(t.dataset.p),item=cart[cartIndex];
+    if(item&&!currentUser()){
+      requestLoginForAdd(item.id,item.s,1);
+      return;
+    }
+    if(item){item.q++;pop=cartIndex;saveCart();draw()}
+  }
   if(t.dataset.m){var l=cart[t.dataset.m];l.q--;if(l.q<1)cart.splice(t.dataset.m,1);else pop=+t.dataset.m;saveCart();draw()}
 });
 document.addEventListener("change",function(e){
@@ -241,3 +307,7 @@ $("send").onclick=function(){
   window.location.href="carrinho.html";
 };
 chips();grid();draw();updateAccount();
+if(new URLSearchParams(window.location.search).get("login")==="1"){
+  if(currentUser())continuePendingAdd();
+  else{setAuthTab("login");openAuth()}
+}

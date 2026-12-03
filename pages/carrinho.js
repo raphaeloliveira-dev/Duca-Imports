@@ -25,6 +25,13 @@ function loadCart(){
     return [];
   }
 }
+function hasAuthenticatedSession(){
+  var session=JSON.parse(localStorage.getItem("duca-session")||"null");
+  var users=JSON.parse(localStorage.getItem("duca-users")||"[]");
+  return !!(session&&typeof session.email==="string"&&Array.isArray(users)&&users.some(function(user){
+    return user&&user.email===session.email&&typeof user.passwordHash==="string";
+  }));
+}
 var cart=loadCart();
 function saveCart(){
   try{localStorage.setItem("duca-cart",JSON.stringify(cart))}
@@ -46,7 +53,31 @@ $("items").addEventListener("click",function(event){
   var button=event.target;
   var index;
   if(button.hasAttribute("data-inc")){
-    index=Number(button.getAttribute("data-inc"));cart[index].q++;
+    index=Number(button.getAttribute("data-inc"));
+    var item=cart[index];
+    if(!item)return;
+    var authenticated;
+    try{authenticated=hasAuthenticatedSession()}catch(error){
+      console.error("Não foi possível verificar a sessão do cliente.",error);
+      $("notice").textContent="Não foi possível verificar seu login. Tente novamente.";
+      return;
+    }
+    if(!authenticated){
+      try{
+        sessionStorage.setItem("duca-pending-add",JSON.stringify({
+          id:item.id,
+          size:item.s,
+          quantity:1
+        }));
+      }catch(error){
+        console.error("Não foi possível guardar a alteração enquanto o cliente faz login.",error);
+        $("notice").textContent="Não foi possível iniciar o login. Tente novamente.";
+        return;
+      }
+      window.location.href="index.html?login=1";
+      return;
+    }
+    item.q++;
   }else if(button.hasAttribute("data-dec")){
     index=Number(button.getAttribute("data-dec"));cart[index].q--;
     if(cart[index].q<1)cart.splice(index,1);

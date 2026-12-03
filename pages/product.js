@@ -6,10 +6,24 @@ var productDetail=$("product-detail");
 var productError=$("product-error");
 var addButton=$("add-product");
 var quantity=1;
+var resumeAdd=params.get("add")==="1";
+var resumedQuantity=Number(params.get("quantity"));
+
+function hasAuthenticatedSession(){
+  var session=JSON.parse(localStorage.getItem("duca-session")||"null");
+  var users=JSON.parse(localStorage.getItem("duca-users")||"[]");
+  return !!(session&&typeof session.email==="string"&&Array.isArray(users)&&users.some(function(user){
+    return user&&user.email===session.email&&typeof user.passwordHash==="string";
+  }));
+}
 
 if(!product){
   productError.hidden=false;
 }else{
+  if(resumeAdd){
+    if(Number.isSafeInteger(resumedQuantity)&&resumedQuantity>0)quantity=resumedQuantity;
+    else $("product-feedback").textContent="Não foi possível restaurar a quantidade selecionada.";
+  }
   var selectedSize=params.get("size");
   if(product.s.indexOf(selectedSize)===-1)selectedSize=product.s[0];
 
@@ -75,6 +89,27 @@ if(!product){
     renderQuantity();
   });
   addButton.addEventListener("click",function(){
+    var authenticated;
+    try{authenticated=hasAuthenticatedSession()}catch(error){
+      console.error("Não foi possível verificar a sessão do cliente.",error);
+      $("product-feedback").textContent="Não foi possível verificar seu login. Tente novamente.";
+      return;
+    }
+    if(!authenticated){
+      try{
+        sessionStorage.setItem("duca-pending-add",JSON.stringify({
+          id:product.id,
+          size:selectedSize,
+          quantity:quantity
+        }));
+      }catch(error){
+        console.error("Não foi possível guardar o produto enquanto o cliente faz login.",error);
+        $("product-feedback").textContent="Não foi possível iniciar o login. Tente novamente.";
+        return;
+      }
+      window.location.href="index.html?login=1";
+      return;
+    }
     try{
       var cart=JSON.parse(localStorage.getItem("duca-cart")||"[]");
       if(!Array.isArray(cart))throw new Error("Os dados salvos do carrinho são inválidos.");
@@ -96,4 +131,5 @@ if(!product){
   renderGallery();
   renderSizes();
   renderQuantity();
+  if(resumeAdd&&Number.isSafeInteger(resumedQuantity)&&resumedQuantity>0)addButton.click();
 }
