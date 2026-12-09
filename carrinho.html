@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; form-action 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; connect-src 'self' https://viacep.com.br; form-action 'self'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Seu carrinho | Duca Imports</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +14,7 @@
   <body>
     <header>
       <div class="wrap top">
-        <a class="logo" href="index.html">DUCA IMPORTS</a>
+        <a class="logo" href="index.html"><img class="logo-image" src="images/duca-logo.jpeg" alt=""><span class="logo-wordmark">DUCA IMPORTS</span></a>
         <a class="back" href="index.html#catalogo">← Voltar à loja</a>
       </div>
     </header>
@@ -31,7 +31,7 @@
             <h2>Endereço de entrega</h2>
             <div class="field-grid">
               <div class="field full"><label for="name">Nome completo</label><input id="name" name="name" autocomplete="name" required></div>
-              <div class="field"><label for="cep">CEP</label><input id="cep" name="cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000" pattern="[0-9]{5}-?[0-9]{3}" required></div>
+              <div class="field"><label for="cep">CEP</label><input id="cep" name="cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000" pattern="[0-9]{5}-?[0-9]{3}" required><small id="cep-status" aria-live="polite"></small></div>
               <div class="field"><label for="phone">Telefone/WhatsApp</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
               <div class="field full"><label for="street">Rua / Avenida</label><input id="street" name="street" autocomplete="address-line1" required></div>
               <div class="field"><label for="number">Número</label><input id="number" name="number" autocomplete="address-line2" required></div>
@@ -78,8 +78,8 @@
         <aside class="panel summary" aria-labelledby="summary-title">
           <h2 id="summary-title">Resumo do pedido</h2>
           <div class="sumrow"><span>Subtotal</span><b id="subtotal">R$ 0,00</b></div>
-          <div class="sumrow"><span>Frete fixo</span><b id="shipping">R$ 15,00</b></div>
-          <p class="freight-note">Frete fixo para todo o Brasil. O CEP será incluído no pedido.</p>
+          <div class="sumrow" id="shipping-row"><span>Frete provisório</span><b id="shipping">R$ 15,00</b></div>
+          <p class="freight-note">Valor fixo provisório de R$ 15,00. A cotação automática depende da integração de um serviço de frete. O CEP preenche o endereço e será incluído no pedido.</p>
           <div class="sumrow total"><span>Total</span><b id="total">R$ 0,00</b></div>
           <button class="btn" type="submit" form="checkout" id="submit">Finalizar pagamento</button>
         </aside>

@@ -1,11 +1,11 @@
-var WHATS="5511994650303";
+var WHATS="5511979844547";
 var SHIPPING=1500;
 var PRODUCTS=[
-{id:1,name:"Camiseta Paris Branca e Preta",price:15000,sizes:["Branco P","Preto G"]},
-{id:2,name:"Camiseta Big Logo Royal",price:15000,sizes:["M","G","GG"]},
-{id:3,name:"Camiseta Est. MCMLXXXV New York",price:15000,sizes:["M"]},
-{id:4,name:"Camiseta Tennis Club Azul Marinho",price:15000,sizes:["M"]},
-{id:5,name:"Camiseta Logo Autografado",price:15000,sizes:["G"]}
+{id:1,name:"Camiseta BALMAIN PARIS | BLACK/WHITE",price:15000,sizes:["Branco P","Preto G"]},
+{id:2,name:"Camiseta MONCLER | Big Logo Royal",price:15000,sizes:["M","G","GG"]},
+{id:3,name:"Camiseta Tommy Hilfiger | EST. MCMLXXXV New York",price:15000,sizes:["M"]},
+{id:4,name:"Camiseta Tommy Hilfiger | Logo Autografada",price:15000,sizes:["M"]},
+{id:5,name:"Camiseta Lacoste | TENNIS CLUB",price:15000,sizes:["G"]}
 ];
 var $=function(id){return document.getElementById(id)};
 var money=function(cents){return "R$ "+(cents/100).toFixed(2).replace(".",",")};
@@ -45,6 +45,7 @@ function render(){
     return '<div class="product"><div class="product-info"><b>'+product.name+'</b><small>'+item.s+' · '+money(product.price)+' cada</small></div><div class="product-right"><b>'+money(product.price*item.q)+'</b><div class="qty"><button type="button" data-dec="'+index+'" aria-label="Diminuir quantidade">−</button><span>'+item.q+'</span><button type="button" data-inc="'+index+'" aria-label="Aumentar quantidade">+</button><button type="button" class="remove" data-remove="'+index+'">Remover</button></div></div></div>';
   }).join(""):'<p class="empty">Seu carrinho está vazio.</p>';
   $("subtotal").textContent=money(subtotal);
+  $("shipping-row").hidden=cart.length===0;
   $("total").textContent=money(subtotal+(cart.length?SHIPPING:0));
   $("submit").disabled=cart.length===0;
   updateInstallments(subtotal+(cart.length?SHIPPING:0));
@@ -89,7 +90,40 @@ $("items").addEventListener("click",function(event){
 $("cep").addEventListener("input",function(){
   var digits=this.value.replace(/\D/g,"").slice(0,8);
   this.value=digits.length>5?digits.slice(0,5)+"-"+digits.slice(5):digits;
+  clearTimeout(cepLookupTimer);
+  if(digits.length!==8){
+    $("cep-status").textContent="";
+    return;
+  }
+  $("cep-status").textContent="Buscando endereço...";
+  var input=this;
+  cepLookupTimer=setTimeout(function(){lookupAddress(digits,input)},350);
 });
+var cepLookupTimer;
+var cepLookupRequest=0;
+async function lookupAddress(cep,input){
+  var request=++cepLookupRequest;
+  try{
+    var response=await fetch("https://viacep.com.br/ws/"+cep+"/json/");
+    if(!response.ok)throw new Error("Falha ao consultar o CEP.");
+    var address=await response.json();
+    if(request!==cepLookupRequest||input.value.replace(/\D/g,"")!==cep)return;
+    if(address.erro){
+      $("cep-status").textContent="CEP não encontrado. Confira os números ou preencha o endereço manualmente.";
+      return;
+    }
+    $("street").value=address.logradouro||"";
+    $("district").value=address.bairro||"";
+    $("city").value=address.localidade||"";
+    $("state").value=(address.uf||"").toUpperCase();
+    $("cep-status").textContent="Endereço encontrado. Confira e complete o número.";
+    $("number").focus();
+  }catch(error){
+    if(request!==cepLookupRequest)return;
+    console.error("Não foi possível consultar o endereço pelo CEP.",error);
+    $("cep-status").textContent="Não foi possível consultar o CEP. Preencha o endereço manualmente.";
+  }
+}
 $("state").addEventListener("input",function(){this.value=this.value.toUpperCase()});
 $("card-number").addEventListener("input",function(){
   var digits=this.value.replace(/\D/g,"").slice(0,16);

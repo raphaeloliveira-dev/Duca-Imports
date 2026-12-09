@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; form-action 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; connect-src 'self' https://viacep.com.br; form-action 'self'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Duca Imports | Roupas importadas com entrega para todo o Brasil</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,14 +13,32 @@
   </head>
   <body>
     <header>
-      <div class="wrap">
-        <a class="logo" href="#top">DUCA IMPORTS</a>
-        <nav>
-          <a class="hide" href="#catalogo">Catálogo</a><a class="hide" href="#como">Como comprar</a><a class="hide" href="#duvidas">Dúvidas</a>
+      <div class="wrap storefront-header">
+        <a class="logo" href="#top" aria-label="Duca Imports - Início"><img class="logo-image" src="images/duca-logo.jpeg" alt=""></a>
+        <span class="logo-wordmark">DUCA IMPORTS</span>
+        <div class="header-actions">
           <button class="accountbtn" id="account-open" aria-label="Entrar ou criar conta">Entrar</button>
-          <button class="cartbtn" id="open" aria-label="Abrir carrinho">Carrinho (<span id="n">0</span>)</button>
-        </nav>
+          <button class="cartbtn" id="open" aria-label="Abrir carrinho">Carrinho (<span id="n">0</span>) · <span id="cart-header-total">R$ 0,00</span></button>
+        </div>
       </div>
+      <nav class="site-nav" aria-label="Navegação principal">
+        <div class="wrap site-nav-inner">
+          <details class="category-menu">
+            <summary>Categorias</summary>
+            <div class="category-menu-panel">
+              <a href="#catalogo" data-category="Camisetas">Camisetas</a>
+              <a href="#catalogo" data-category="Calças">Calças</a>
+              <a href="#catalogo" data-category="Moletons">Moletons</a>
+            </div>
+          </details>
+          <a href="#top">Início</a>
+          <a href="#catalogo">Produtos</a>
+          <a href="#contato">Contato</a>
+          <a href="#guia-medidas">Guia de medidas</a>
+          <a href="#como">Como comprar</a>
+          <a href="#duvidas">Perguntas frequentes</a>
+        </div>
+      </nav>
     </header>
 
     <main id="top">
@@ -40,25 +58,32 @@
           <div class="hero-copy">
             <a class="logo hero-logo" href="#top">DUCA IMPORTS</a>
             <span class="eyebrow">Seleção especial</span>
-            <h1>Estilo Clássico<br><span>sem<br>limites</span></h1>
-            <p>Peças importadas escolhidas uma a uma. Encontre seu próximo essencial.</p>
+            <h1><span class="hero-welcome">Seja</span><strong>Bem-Vindo</strong><span class="hero-brand">à DUCA IMPORTS</span></h1>
+            <p>Trabalhamos com <strong>peças selecionadas, importadas e originais</strong>, oferecendo <strong>qualidade e autenticidade</strong>.</p>
             <a class="btn" href="#catalogo">Explorar coleção <span aria-hidden="true">↗</span></a>
           </div>
           <span class="hero-index">DROP 01 &nbsp; / &nbsp; ESSENCIAIS IMPORTADOS</span>
         </div>
       </div>
 
-      <section class="category-section">
+      <section class="category-section" id="categorias">
         <div class="wrap">
           <div class="category-heading">
             <span class="eyebrow">Escolha por estilo</span>
-            <h2>Feito para vestir</h2>
+            <h2>Compre por categoria</h2>
           </div>
           <div class="category-grid">
-            <a class="category-card" href="#catalogo"><img id="category-one" alt="" loading="lazy"><span>Camisetas <small>VER COLEÇÃO ↗</small></span></a>
-            <a class="category-card" href="#catalogo"><img id="category-two" alt="" loading="lazy"><span>Peças em destaque <small>DESCOBRIR ↗</small></span></a>
-            <a class="category-card" href="#catalogo"><img id="category-three" alt="" loading="lazy"><span>Seleção Duca <small>COMPRAR ↗</small></span></a>
+            <a class="category-card" href="#catalogo" data-category="Camisetas"><img id="category-one" alt="" loading="lazy"><span>Camisetas <small>VER COLEÇÃO ↗</small></span></a>
+            <a class="category-card" href="#catalogo" data-category="Calças"><img id="category-two" alt="" loading="lazy"><span>Calças <small>VER COLEÇÃO ↗</small></span></a>
+            <a class="category-card" href="#catalogo" data-category="Moletons"><img id="category-three" alt="" loading="lazy"><span>Moletons <small>VER COLEÇÃO ↗</small></span></a>
           </div>
+        </div>
+      </section>
+
+      <section class="brand-showcase" aria-labelledby="brand-showcase-title">
+        <div class="wrap">
+          <h2 id="brand-showcase-title">Compre por marcas</h2>
+          <div class="brand-buttons" id="brand-buttons" aria-label="Filtrar produtos por marca"></div>
         </div>
       </section>
 
@@ -67,7 +92,32 @@
           <span class="eyebrow">Peças selecionadas</span>
           <h2>Catálogo</h2>
           <div class="chips" id="chips"></div>
-          <div class="grid" id="grid"></div>
+          <div class="catalog-tools">
+            <label class="search-box" for="catalog-search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+              <input id="catalog-search" type="search" placeholder="Buscar produtos..." autocomplete="off">
+            </label>
+          </div>
+          <div class="catalog-results" id="catalog-results">
+            <aside class="catalog-filters" id="catalog-filters" aria-label="Filtros de camisetas" hidden>
+              <h3>Filtrar por</h3>
+              <div id="catalog-filter-options"></div>
+              <fieldset class="filter-group price-filter">
+                <legend>Preço</legend>
+                <div class="price-range">
+                  <label for="filter-price-min">De<input id="filter-price-min" type="number" min="0" step="0.01" placeholder="Mínimo"></label>
+                  <label for="filter-price-max">Até<input id="filter-price-max" type="number" min="0" step="0.01" placeholder="Máximo"></label>
+                  <button id="apply-price-filter" type="button" aria-label="Aplicar faixa de preço">›</button>
+                </div>
+                <p class="price-filter-error" id="price-filter-error" role="alert" hidden>O valor inicial não pode ser maior que o valor final.</p>
+              </fieldset>
+              <button class="clear-filters" id="clear-filters" type="button">Limpar filtros</button>
+            </aside>
+            <div class="catalog-products">
+              <div class="grid" id="grid"></div>
+              <p class="catalog-empty" id="catalog-empty" hidden>Nenhum produto encontrado. Tente outra busca ou categoria.</p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -76,10 +126,38 @@
           <h2>Como comprar</h2>
           <ol class="steps">
             <li><b>Escolha as peças</b><span>Selecione o tamanho e adicione ao carrinho.</span></li>
-            <li><b>Envie o pedido</b><span>O carrinho gera a mensagem pronta e abre o WhatsApp.</span></li>
-            <li><b>Combine o pagamento</b><span>Confirmamos disponibilidade e forma de pagamento. O frete fixo de R$ 15,00 já aparece no total.</span></li>
+            <li><b>Revise o pedido</b><span>Confira os itens e o endereço, depois fale com a equipe pelo WhatsApp ou telefone.</span></li>
+            <li><b>Combine o pagamento</b><span>Confirmamos disponibilidade e forma de pagamento. O frete atual é fixo e provisório: R$ 15,00.</span></li>
             <li><b>Receba em casa</b><span>Enviamos com código de rastreio.</span></li>
           </ol>
+        </div>
+      </section>
+
+      <section class="size-guide" id="guia-medidas">
+        <div class="wrap">
+          <span class="eyebrow">Encontre o tamanho ideal</span>
+          <h2>Guia de medidas</h2>
+          <p>As medidas podem variar conforme a marca e o modelo. Antes de finalizar, fale com a gente para confirmar as medidas disponíveis da peça escolhida.</p>
+          <div class="size-chart-wrap">
+            <table class="size-chart">
+              <caption>Medidas aproximadas para camisetas (cm)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Tamanho</th>
+                  <th scope="col">Largura do peito</th>
+                  <th scope="col">Comprimento</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">P</th><td>50</td><td>68</td></tr>
+                <tr><th scope="row">M</th><td>52</td><td>70</td></tr>
+                <tr><th scope="row">G</th><td>54</td><td>72</td></tr>
+                <tr><th scope="row">GG</th><td>56</td><td>74</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="size-chart-note">A largura é medida com a camiseta estendida, de uma axila à outra. O comprimento é medido do ombro até a barra. Use como referência; as medidas reais podem variar.</p>
+          <a class="btn dark" href="https://wa.me/5511979844547" target="_blank" rel="noopener">Consultar medidas pelo WhatsApp</a>
         </div>
       </section>
 
@@ -91,25 +169,80 @@
         </div>
       </section>
 
+      <section class="contact-section" id="contato">
+        <div class="wrap">
+          <span class="eyebrow">Estamos à disposição</span>
+          <h2>Fale com a Duca Imports</h2>
+          <p>Ficou com alguma dúvida sobre produtos, tamanhos ou seu pedido? Fale com a gente por telefone ou WhatsApp.</p>
+          <div class="contact-links">
+            <a href="tel:+5511979844547">Ligar: (11) 97984-4547</a>
+            <a href="https://wa.me/5511979844547" target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+          </div>
+        </div>
+      </section>
+
       <section id="duvidas">
         <div class="wrap">
-          <h2>Dúvidas</h2>
-          <details><summary>Quanto tempo leva a entrega?</summary><p>O frete é fixo em R$ 15,00 para todo o Brasil. O prazo depende da sua região e é confirmado na conversa.</p></details>
+          <span class="eyebrow">Ajuda e atendimento</span>
+          <h2>Perguntas frequentes</h2>
+          <details><summary>Quanto tempo leva a entrega?</summary><p>O frete atual é fixo e provisório em R$ 15,00. O prazo depende da sua região e é confirmado na conversa.</p></details>
           <details><summary>Como escolho o tamanho?</summary><p>Mande sua altura e peso no WhatsApp e indicamos o tamanho ideal.</p></details>
-          <details><summary>Posso trocar a peça?</summary><p>Fale com a gente por DM ou WhatsApp. Combinamos a troca conforme o caso.</p></details>
+          <details><summary>Como solicitar devolução ou troca?</summary><p>Fale com a gente pelo telefone ou WhatsApp para receber orientação sobre devolução ou troca.</p></details>
           <details><summary>Quais formas de pagamento?</summary><p>Confirmamos as formas disponíveis na conversa do pedido.</p></details>
         </div>
       </section>
     </main>
 
     <footer>
-      <div class="wrap"><span>© 2026 Duca Imports</span><a href="https://instagram.com/duca.importss/" target="_blank" rel="noopener">@duca.importss</a></div>
+      <div class="wrap footer-content">
+        <div class="footer-brand">
+          <a class="logo" href="#top" aria-label="Duca Imports - Início"><img class="logo-image" src="images/duca-logo.jpeg" alt=""><span class="logo-wordmark">DUCA IMPORTS</span></a>
+          <p>Peças selecionadas, importadas e originais.</p>
+        </div>
+        <div class="footer-column">
+          <h2>Navegue</h2>
+          <a href="#top">Início</a>
+          <a href="#categorias">Categorias</a>
+          <a href="#catalogo">Produtos</a>
+          <a href="#como">Como comprar</a>
+        </div>
+        <div class="footer-column">
+          <h2>Atendimento</h2>
+          <a href="#contato">Contato</a>
+          <a href="#guia-medidas">Guia de medidas</a>
+          <a href="#duvidas">Perguntas frequentes</a>
+          <a href="tel:+5511979844547">(11) 97984-4547</a>
+          <a href="https://instagram.com/duca.importss/" target="_blank" rel="noopener">@duca.importss</a>
+        </div>
+        <div class="footer-bottom"><span>© 2026 Duca Imports</span><a href="https://wa.me/5511979844547" target="_blank" rel="noopener">Fale com a gente pelo WhatsApp</a></div>
+      </div>
     </footer>
 
     <div id="product-modal" role="dialog" aria-modal="true" aria-label="Imagem do produto" aria-hidden="true">
       <div class="product-modal-card">
         <button class="product-modal-close" id="product-modal-close" aria-label="Fechar imagem">×</button>
         <img id="product-modal-image" alt="">
+      </div>
+    </div>
+
+    <div id="quick-buy-modal" class="quick-buy-modal" role="dialog" aria-modal="true" aria-labelledby="quick-buy-name" aria-hidden="true">
+      <div class="quick-buy-card">
+        <button class="quick-buy-close" id="quick-buy-close" type="button" aria-label="Fechar">×</button>
+        <div class="quick-buy-photo"><img id="quick-buy-image" alt=""></div>
+        <div class="quick-buy-info">
+          <h2 id="quick-buy-name"></h2>
+          <p class="quick-buy-price" id="quick-buy-price"></p>
+          <p class="quick-buy-installment" id="quick-buy-installment"></p>
+          <div id="quick-buy-options"></div>
+          <div class="quick-buy-purchase">
+            <div class="quick-buy-quantity" aria-label="Quantidade">
+              <button id="quick-buy-decrease" type="button" aria-label="Diminuir quantidade">−</button>
+              <output id="quick-buy-quantity" aria-live="polite">1</output>
+              <button id="quick-buy-increase" type="button" aria-label="Aumentar quantidade">+</button>
+            </div>
+            <button class="quick-buy-submit" id="quick-buy-submit" type="button">Comprar</button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -144,11 +277,15 @@
 
     <div id="ov"></div>
     <aside id="dr" aria-label="Carrinho" aria-hidden="true">
-      <div class="dh"><b>Seu pedido</b><button id="close" aria-label="Fechar carrinho">x</button></div>
+      <div class="dh"><div><b>Carrinho de compras</b><small><span id="drawer-item-count">0</span> produtos</small></div><button id="close" aria-label="Fechar carrinho">×</button></div>
       <div id="items"></div>
       <div class="df">
-        <p style="margin:0 0 12px;color:var(--mid);font-size:14px">Frete fixo: R$ 15,00. Informe o endereço na próxima etapa.</p>
-        <button class="btn dark" id="send" style="width:100%">Revisar pedido e endereço</button>
+        <p class="drawer-shipping-note">Frete fixo provisório: R$ 15,00. Informe o endereço na próxima etapa.</p>
+        <div class="drawer-total"><span>Subtotal</span><b id="cart-subtotal">R$ 0,00</b></div>
+        <div class="drawer-total" id="cart-shipping-row"><span>Frete provisório</span><b>R$ 15,00</b></div>
+        <div class="drawer-total grand"><span>Total</span><b id="cart-total">R$ 0,00</b></div>
+        <button class="btn dark" id="send" style="width:100%">Ver carrinho e endereço</button>
+        <a class="drawer-continue" href="#catalogo">Continuar comprando</a>
       </div>
     </aside>
 

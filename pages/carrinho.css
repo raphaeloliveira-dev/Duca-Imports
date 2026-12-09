@@ -47,10 +47,30 @@ header {
 }
 
 .logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  height: 56px;
   font-size: 21px;
   font-weight: 900;
   font-style: italic;
   text-decoration: none
+}
+
+.logo-image {
+  display: block;
+  width: 76px;
+  height: 56px;
+  object-fit: contain
+}
+
+.logo-wordmark {
+  color: var(--white);
+  font-size: 14px;
+  font-style: italic;
+  font-weight: 900;
+  white-space: nowrap
 }
 
 .back {
@@ -192,6 +212,12 @@ input:focus {
   border-color: var(--sale)
 }
 
+#cep-status {
+  min-height: 18px;
+  color: var(--mid);
+  font-size: 12px
+}
+
 .summary {
   position: sticky;
   top: 20px
@@ -203,6 +229,10 @@ input:focus {
   gap: 14px;
   padding: 10px 0;
   color: var(--mid)
+}
+
+.sumrow[hidden] {
+  display: none
 }
 
 .sumrow.total {
