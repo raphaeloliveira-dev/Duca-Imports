@@ -67,7 +67,7 @@ function updateAccount(){
     $("account-open").textContent="Olá, "+firstName;
     $("auth-forms").style.display="none";
     $("logged-card").style.display="block";
-    $("logged-info").textContent="Olá, "+user.name+". Você está conectado como "+user.email+".";
+    $("logged-info").textContent="Olá, "+user.name+". Você está conectado como "+user.email+"."+ (user.phone?" Telefone: "+user.phone+".":"");
   }else{
     $("account-open").textContent="Entrar";
     $("auth-forms").style.display="block";
@@ -403,12 +403,29 @@ $("auth-modal").onclick=function(e){if(e.target===this)closeAuth()};
 document.querySelectorAll(".auth-tab").forEach(function(tab){
   tab.onclick=function(){setAuthTab(tab.dataset.authTab)};
 });
+$("register-phone").addEventListener("input",function(){
+  var digits=this.value.replace(/\D/g,"").slice(0,11);
+  if(digits.length>10){
+    this.value="("+digits.slice(0,2)+") "+digits.slice(2,7)+"-"+digits.slice(7);
+  }else if(digits.length>6){
+    this.value="("+digits.slice(0,2)+") "+digits.slice(2,6)+"-"+digits.slice(6);
+  }else if(digits.length>2){
+    this.value="("+digits.slice(0,2)+") "+digits.slice(2);
+  }else if(digits.length){
+    this.value="("+digits;
+  }else{
+    this.value="";
+  }
+});
 $("register-pane").addEventListener("submit",async function(e){
   e.preventDefault();
   var name=$("register-name").value.trim();
+  var phone=$("register-phone").value.trim();
   var email=$("register-email").value.trim().toLowerCase();
   var password=$("register-password").value;
   if(name.length<2){$("auth-note").textContent="Informe seu nome completo.";return}
+  var phoneDigits=phone.replace(/\D/g,"");
+  if(phoneDigits.length<10||phoneDigits.length>11){$("auth-note").textContent="Informe um telefone válido.";return}
   var users=loadUsers();
   if(users.some(function(user){return user.email===email})){
     $("auth-note").textContent="Já existe uma conta com este e-mail.";
@@ -420,7 +437,7 @@ $("register-pane").addEventListener("submit",async function(e){
     $("auth-note").textContent="Não foi possível usar a conta nesta conexão. Tente novamente mais tarde.";
     return;
   }
-  users.push({name:name,email:email,passwordHash:hash});
+  users.push({name:name,phone:phone,email:email,passwordHash:hash});
   localStorage.setItem("duca-users",JSON.stringify(users));
   localStorage.setItem("duca-session",JSON.stringify({email:email}));
   $("auth-note").textContent="";
