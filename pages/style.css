@@ -2144,15 +2144,6 @@ footer .footer-brand .logo-wordmark {
   font-size: 12px
 }
 
-.size-guide .btn {
-  display: inline-flex;
-  width: auto;
-  align-items: center;
-  justify-content: center;
-  padding: 0 20px;
-  text-decoration: none
-}
-
 .contact-section {
   background: #fff
 }
@@ -2292,11 +2283,6 @@ footer .footer-brand .logo-wordmark {
 
   footer .footer-brand .logo-image {
     width: 58px
-  }
-
-  .size-guide .btn {
-    width: 100%;
-    text-align: center
   }
 
   .site-nav {
